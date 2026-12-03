@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{.Title}} · OpenLogos</title>
+  <link rel="stylesheet" href="/openlogos/style.css">
+  {{if .Board}}<script type="module" src="/openlogos/board.js"></script>{{end}}
+</head>
+<body>
+  <header class="site-header"><span class="logo-mark" aria-hidden="true"></span>OpenLogos</header>
+  <main class="{{if .Board}}board-page{{else}}lesson-page{{end}}">
+    <header class="document-heading">
+      <h1>{{.Title}}</h1>
+      {{with .Lesson}}{{if .Topic}}<p class="topic">{{.Topic}}</p>{{end}}{{end}}
+    </header>
+    {{with .Lesson}}
+      {{if .Summary}}<p class="summary">{{.Summary}}</p>{{end}}
+      <nav class="lesson-outline" aria-label="Roteiro da lição">
+        <ol>
+          {{range $i, $card := .Cards}}
+            <li><a href="#card-{{number $i}}">{{$card.Title}}</a></li>
+          {{end}}
+        </ol>
+      </nav>
+      <div class="cards">
+        {{range $i, $card := .Cards}}
+          <article id="card-{{number $i}}">
+            <h2>{{$card.Title}}</h2>
+            {{if $card.Body}}<p class="multiline">{{template "emphasized" $card.Body}}</p>{{end}}
+            {{if $card.Question}}
+              <p class="question multiline">{{$card.Question}}</p>
+              {{range $j, $image := $card.Images}}
+                <p class="reference"><a href="{{$image}}">Imagem {{number $j}}</a></p>
+              {{end}}
+              <ol class="choices" type="A">
+                {{range $card.Options}}<li>{{.}}</li>{{end}}
+              </ol>
+              {{if $card.Hint}}<details><summary>Dica</summary><p class="multiline">{{$card.Hint}}</p></details>{{end}}
+              <details>
+                <summary>Ver gabarito</summary>
+                <p class="answer">{{index $card.Options $card.Correct}}</p>
+                {{if $card.Explanation}}<p class="multiline">{{template "emphasized" $card.Explanation}}</p>{{end}}
+              </details>
+            {{end}}
+            {{if $card.SourceURL}}
+              <p class="reference"><a href="{{$card.SourceURL}}">{{if $card.SourceTitle}}{{$card.SourceTitle}}{{else}}Fonte da questão{{end}}</a></p>
+            {{end}}
+            {{if $card.Note}}
+              <aside class="note" aria-label="Nota compartilhada">
+                <h3>Nota compartilhada</h3>
+                <p class="multiline">{{$card.Note}}</p>
+              </aside>
+            {{end}}
+          </article>
+        {{end}}
+      </div>
+      {{if .Sources}}
+        <section class="references" aria-labelledby="references">
+          <h2 id="references">Referências</h2>
+          <ul>{{range .Sources}}<li>{{.}}</li>{{end}}</ul>
+        </section>
+      {{end}}
+    {{end}}
+    {{with .Board}}
+      {{if .Nodes}}
+        <section class="board" aria-label="Quadro interativo">
+          <div class="board-toolbar" aria-label="Controles do quadro">
+            <button type="button" id="zoom-out" aria-label="Diminuir zoom">−</button>
+            <button type="button" id="zoom-in" aria-label="Aumentar zoom">+</button>
+            <button type="button" id="zoom-reset">Enquadrar</button>
+          </div>
+          <svg id="board-view" xmlns="http://www.w3.org/2000/svg" tabindex="0"
+               aria-label="Quadro. Use as setas para mover, mais e menos para ampliar ou reduzir e zero para enquadrar."
+               role="img">
+            <defs>
+              <marker id="arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 9 5 L 0 9 Z" class="arrowhead"/>
+              </marker>
+            </defs>
+            <g id="board-content" aria-hidden="true"></g>
+          </svg>
+          <script type="application/json" id="board-data">{{.}}</script>
+        </section>
+        <details class="board-outline">
+          <summary>Conteúdo do quadro</summary>
+          <dl>
+            {{range .Nodes}}<dt>{{.Label}}</dt>{{if .Detail}}<dd>{{.Detail}}</dd>{{end}}{{end}}
+          </dl>
+        </details>
+      {{else}}
+        <p class="summary">Quadro vazio.</p>
+      {{end}}
+    {{end}}
+  </main>
+</body>
+</html>
+{{define "emphasized"}}{{range emphasis .}}{{if .Strong}}<strong>{{.Text}}</strong>{{else}}{{.Text}}{{end}}{{end}}{{end}}

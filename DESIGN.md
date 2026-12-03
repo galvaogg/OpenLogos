@@ -12,4 +12,4 @@ O estúdio começa no chat de estudo. A barra lateral dá acesso a pastas, notas
 - Em janelas estreitas, o painel direito sai de cena e a navegação por cards passa para a área central.
 - Nos quadros visuais, a maior parte da janela fica para o diagrama. O fundo pontilhado acompanha a navegação. Cor, título e detalhe distinguem os tipos de nó. O campo abaixo do quadro recebe os pedidos ao agente e dá lugar aos controles de revisão quando há uma proposta.
 
-As cores, os controles e o mascote são definidos em `style_windows.go`. O ícone em `assets/openlogos.ico` está embutido no executável x64.
+As cores, os controles e o mascote ficam em `internal/desktop/style_windows.go`. O ícone em `cmd/openlogos/openlogos.ico` está embutido no executável x64.

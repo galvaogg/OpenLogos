@@ -35,7 +35,7 @@ Com as três variáveis configuradas e uma sessão ativa do provedor, rode o tes
 
 ```powershell
 $env:OPENLOGOS_TEST_AI = "Codex"
-go test -run '^TestGoogleQuestionProviderLive$' -v
+go test ./internal/study -run '^TestGoogleQuestionProviderLive$' -v
 Remove-Item Env:OPENLOGOS_TEST_AI
 ```
 

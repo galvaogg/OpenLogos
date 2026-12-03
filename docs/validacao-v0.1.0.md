@@ -15,7 +15,7 @@ Mediana de cinco execuções de `BenchmarkGioFrame` com a mesma carga na base `4
 O quadro reutiliza o desenho da grade durante o deslocamento e recalcula a geometria quando muda o conteúdo. Minhas notas monta a lista uma vez ao entrar na página. A mediana caiu 44% no quadro e 76% em Minhas notas.
 
 ```powershell
-go test -run '^$' -bench '^BenchmarkGioFrame$' -benchmem -benchtime 700ms -count 5
+go test ./internal/desktop -run '^$' -bench '^BenchmarkGioFrame$' -benchmem -benchtime 700ms -count 5
 ```
 
 Use a mesma versão de `performance_windows_test.go` na base e na versão atual para repetir a comparação.
@@ -23,7 +23,7 @@ Use a mesma versão de `performance_windows_test.go` na base e na versão atual 
 ## Quadros e exportação
 
 - O teste `TestManualBoardWorkflowThroughGio` cria um quadro em branco, edita título e formas, move um nó, conecta e edita a seta, desfaz alterações, reabre a biblioteca e exporta. O arquivo conserva as posições e usa elementos nativos do Excalidraw. [Quadro manual no Excalidraw](media/validacao-manual-excalidraw.webp)
-- Três quadros do Codex foram usados como regressão de texto longo. A geometria exportada tinha 22 blocos fora da caixa na base e zero após a correção, com margem interna de pelo menos 10 unidades para os casos da amostra. [Testes de layout](../board_layout_test.go)
+- Três quadros do Codex foram usados como regressão de texto longo. A geometria exportada tinha 22 blocos fora da caixa na base e zero após a correção, com margem interna de pelo menos 10 unidades para os casos da amostra. [Testes de layout](../internal/desktop/board_layout_test.go)
 - O mapa de Filosofia foi inspecionado em janelas de 1260 × 810 e 750 × 580. Na janela menor, **Enquadrar** mostra a estrutura e **Focar nó** abre o texto completo em escala de leitura. [Antes](media/validacao-filosofia-antes.webp) · [Janela estreita](media/validacao-filosofia-compacto.webp) · [Nó em foco](media/validacao-filosofia-foco.webp)
 - Os três quadros de comparação e o manual abriram no editor Excalidraw. Foram conferidas formas, texto, setas e rótulos. [Biologia](media/validacao-biologia-excalidraw.webp) · [Filosofia](media/validacao-filosofia-excalidraw.webp) · [Matemática](media/validacao-matematica-excalidraw.webp)
 - O Codex voltou a gerar quadros para as três provas com 21, 16 e 16 nós, respectivamente. Um primeiro pedido de Filosofia produziu um nó inválido. A versão final faz uma segunda tentativa após falha de validação, com orientação sobre IDs, conexões e comprimento de texto. A repetição real passou. Uma revisão real do ciclo da água também preservou os IDs e acrescentou o nó solicitado.
